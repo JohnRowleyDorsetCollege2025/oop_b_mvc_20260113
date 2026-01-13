@@ -1,0 +1,10 @@
+﻿@model List<string>
+@{
+}
+<h1>Subjects</h1>
+<ul class="list-group">
+    @foreach (var subject in Model)
+    {
+        <li class="list-group-item">@subject</li>
+}
+</ul>   

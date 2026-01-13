@@ -1,0 +1,50 @@
+﻿
+@{
+    ViewData["Title"] = "Dorset Index Page";
+
+    var subjects = new List<string>
+    {
+        "Mathematics",
+        "Science",
+        "History",
+        "Geography",
+        "English Literature"
+    };  
+}
+<h1>Dorset Index Page</h1>
+<p>@string.Join(",",subjects)</p>
+<hr />
+<ul class="list-group">
+@foreach(var subject in subjects)
+{
+        <li class="list-group-item">@subject</li>
+}
+</ul>
+<hr />
+<p>The total number of subjects is: @subjects.Count</p>
+<hr />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Subject Name</th>
+            <th>Length of Name</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(var subject in subjects)
+    {
+        <tr>
+            <td>@subject</td>
+            <td>@subject.Length</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<hr />
+<select class="form-select">
+
+    @foreach(var subject in subjects)
+{
+    <option value="@subject">@subject</option>
+    }   
+</select>
